@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>תמלול וחיפוש בדפדפן</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <!-- שורה 1: שפה + הקלטה + נקה -->
+    <div class="topbar">
+      <span class="label">שפה</span>
+
+      <!-- דסקטופ: select רגיל -->
+      <select id="langNative" class="select" aria-label="שפה">
+        <option value="he-IL" selected>עברית (he-IL)</option>
+        <option value="en-US">English (en-US)</option>
+        <option value="ru-RU">Русский (ru-RU)</option>
+        <option value="ar-IL">العربية (ar-IL)</option>
+        <option value="fr-FR">Français (fr-FR)</option>
+        <option value="am-ET">አማርኛ (am-ET)</option>
+      </select>
+
+      <!-- מובייל: טריגר מודאל לשפות (לא מזיז פריסה) -->
+      <button id="langTrigger" class="lang-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="langModal">
+        <span id="langTriggerText">עברית (he-IL)</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <!-- אייקון הקלטה -->
+      <button id="micBtn" class="mic" aria-pressed="false" title="הקלט/הפסק">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21H9v2h6v-2h-2v-3.08A7 7 0 0 0 19 11h-2Z"/>
+        </svg>
+      </button>
+
+      <!-- כפתור נקה -->
+      <button id="btnClear" class="clear" disabled>נקה</button>
+    </div>
+
+    <!-- שורה 2: תיבת חיפוש + הצעות + כפתור חיפוש -->
+    <div class="second">
+      <div class="ac-wrap">
+        <input
+          id="result"
+          class="result"
+          type="text"
+          placeholder="הקלד או דבר כאן לחיפוש..."
+          autocomplete="on"
+          aria-autocomplete="list"
+          aria-controls="acList"
+          aria-expanded="false"
+        />
+        <!-- רשימת השלמות (נדחפת מתחת, לא חופפת) -->
+        <ul id="acList" class="ac-list" role="listbox" aria-label="הצעות משרות"></ul>
+      </div>
+      <button id="searchBtn" class="search" disabled>חיפוש</button>
+    </div>
+
+    <!-- הודעות מתחת לתיבה -->
+    <p id="errorMsg" class="error-msg" aria-live="polite"></p>
+  </main>
+
+  <!-- מודאל שפות למובייל (מרכז המסך) -->
+  <div id="langModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="langModalTitle">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="langModalTitle">בחר שפה</strong>
+        <button id="langClose" type="button" class="modal-close" aria-label="סגור">✕</button>
+      </div>
+      <ul class="lang-list" role="listbox">
+        <li><button type="button" data-value="he-IL">עברית (he-IL)</button></li>
+        <li><button type="button" data-value="en-US">English (en-US)</button></li>
+        <li><button type="button" data-value="ru-RU">Русский (ru-RU)</button></li>
+        <li><button type="button" data-value="ar-IL">العربية (ar-IL)</button></li>
+        <li><button type="button" data-value="fr-FR">Français (fr-FR)</button></li>
+        <li><button type="button" data-value="am-ET">አማርኛ (am-ET)</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- לואדר גלובלי של האפליקציה -->
+  <div id="appLoader" class="loader-overlay" aria-hidden="true">
+    <div class="loader-box">
+      <div class="spinner" role="status" aria-label="טוען"></div>
+      <div class="loader-text">מחפש משרות…</div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

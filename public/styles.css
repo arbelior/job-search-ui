@@ -1,0 +1,189 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html, body { overflow-x: hidden; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; direction: rtl; }
+
+/* מעטפת */
+.wrap {
+  max-width: 1080px;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 16px clamp(10px, 3vw, 24px);
+  display: grid;
+  gap: 14px;
+}
+
+/* טופ-בר בדסקטופ */
+.topbar { display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: nowrap; }
+.topbar > * { min-width: 0; }
+.label { font-weight: 700; font-size: 20px; white-space: nowrap; }
+
+/* Select (דסקטופ) – חץ פנימי מוזז מהדופן */
+.select{
+  width:auto; min-width:150px; max-width:240px;
+  padding:10px 14px; padding-left:32px;
+  border:1px solid #d0d3d9; border-radius:20px; background:#fff;
+  -webkit-appearance:none; -moz-appearance:none; appearance:none;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2312214A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+  background-repeat:no-repeat; background-position:left 10px center;
+  background-size:16px 16px;
+  font-size:16px;
+}
+
+/* טריגר מובייל לשפות (מודאל) – מוסתר בדסקטופ */
+.lang-trigger {
+  display:none; align-items:center; gap:8px; padding:8px 12px;
+  border-radius:20px; border:1px solid #d0d3d9; background:#fff; font-size:13px;
+}
+
+/* כפתור מיקרופון */
+.mic{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 16px; border-radius:9999px;
+  border:1px solid #12214A;
+  background:#12214A;
+  color:#fff;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease, background .15s ease;
+}
+.mic:hover{ filter: brightness(1.06); }
+.mic:active{ transform: translateY(0); }
+.mic svg{ display:block; }
+.mic svg path{ fill: currentColor; }
+.mic.listening{
+  background:#12214A;
+  box-shadow:0 0 0 3px rgba(18,33,74,.35);
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+
+/* כפתור נקה – זהה לכפתור חיפוש */
+.clear{
+  padding:14px 28px;
+  border-radius:9999px;
+  border:none;
+  font-weight:800;
+  letter-spacing:.3px;
+  color:#fff;
+  background:#12214A;
+  cursor:pointer;
+  transition:filter .15s, transform .12s;
+  white-space:nowrap;
+}
+.clear:hover:enabled{ font-weight: 900; }
+.clear:hover:not(:disabled){ filter:brightness(1.08); transform:translateY(-1px); }
+.clear:active:not(:disabled){ transform:translateY(0); }
+.clear:disabled{
+  background:#676767;
+  color:#fff;
+  cursor:not-allowed;
+  opacity:1;
+}
+
+/* שורה שנייה: שלא יזוז הכפתור כשנפתחת הרשימה */
+.second{
+  display: flex;
+  align-items: flex-start; /* עוגן למעלה */
+  gap: 14px;
+}
+.ac-wrap{ position:relative; flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+.result{
+  width:100%; height:48px; padding:0 16px;
+  border-radius:20px; border:1px solid #d0d3d9; background:#f6f7f8; font-size:18px;
+}
+
+/* רשימת השלמות (דוחפת למטה) */
+.ac-list{
+  display:none; list-style:none; margin:0; padding:6px;
+  border:1px solid #e3e6eb; border-radius:12px; background:#fff;
+  max-height:260px; overflow:auto; box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+.ac-list.show{ display:block; }
+.ac-list li{ margin:0; }
+.ac-list button{
+  width:100%; text-align:right; background:none; border:none;
+  padding:10px 10px; border-radius:8px; font-size:15px; cursor:pointer;
+}
+.ac-list button:hover, .ac-list button.selected{ background:#eff3f8; }
+
+/* כפתור חיפוש */
+.search{
+  padding:14px 28px; border-radius:9999px; border:none; font-weight:800; letter-spacing:.3px;
+  color:#fff; background:#12214A; cursor:pointer; transition:filter .15s, transform .12s; white-space:nowrap;
+}
+.search:hover:not(:disabled){ filter:brightness(1.08); transform:translateY(-1px); }
+.search:active:not(:disabled){ transform:translateY(0); }
+.search:disabled{ background:#676767; color:#fff; cursor:not-allowed; opacity:1; }
+
+/* הדגשה */
+@media (hover: hover) and (pointer: fine) {
+  .search:enabled:hover { font-weight: 900; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .search:enabled:active { font-weight: 900; }
+}
+
+/* הודעת שגיאה */
+.error-msg{ color:#b91c1c; font-size:14px; min-height:20px; margin:0; padding-inline-start:4px; }
+
+@media (prefers-color-scheme: dark){
+  .result{ background:#111418; color:#e8e8e8; }
+}
+
+/* ========= מודאל שפות (למובייל) ========= */
+.modal{ display:none; }
+.modal.open{ display:block; position:fixed; inset:0; z-index:1000; }
+.modal-backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.45); }
+.modal-dialog{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(90vw,360px); max-height:70vh; background:#fff; border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25); display:grid; grid-template-rows:auto 1fr; overflow:hidden;
+}
+.modal-header{ display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid #eceff3; }
+.modal-close{ border:none; background:transparent; font-size:18px; cursor:pointer; }
+.lang-list{ margin:0; padding:8px; list-style:none; overflow:auto; }
+.lang-list button{ width:100%; text-align:right; background:none; border:none; padding:10px 12px; border-radius:10px; font-size:15px; cursor:pointer; }
+.lang-list button:hover{ background:#f5f7fa; }
+
+/* --- מובייל --- */
+@media (max-width:420px){
+  .label{ display:none; }
+  .select{ display:none; } /* מסתיר select – משתמשים במודאל */
+  .lang-trigger{ display:inline-flex; }
+
+  .second{ display:grid; grid-template-columns:1fr; gap:8px; }
+  .result{ height:46px; font-size:16px; padding:0 12px; }
+  .search{ width:100%; justify-self:stretch; padding:12px 16px; font-size:15px; }
+}
+
+/* fine tuning מובייל קטן */
+@media (max-width:567px){
+  .topbar{ justify-content: space-around; }
+  .result{ margin: 8px auto 12px; }
+}
+
+/* ========= לואדר גלובלי של האפליקציה ========= */
+.loader-overlay{
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.45);
+  z-index: 9999;
+}
+.loader-overlay.show{ display:flex; }
+.loader-box{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+.spinner{
+  width: 56px; height: 56px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #12214A;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-text{ color:#fff; font-weight:800; letter-spacing:.3px; }
+
+/* מניעת גלילה בעת לואדר */
+body.no-scroll{ overflow: hidden; }
